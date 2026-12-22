@@ -1,33 +1,58 @@
+
 class Solution {
 public:
     string makeGood(string s) {
 
-        stack<char> st;
+        string ans;
 
         for (char c : s) {
 
-            if (!st.empty() &&
-                abs(st.top() - c) == 32) {
+            if (!ans.empty() &&
+                abs(ans.back() - c) == 32) {
 
-                st.pop();
+                ans.pop_back();
             }
             else {
-                st.push(c);
+                ans.push_back(c);
             }
         }
-
-        string ans;
-
-        while (!st.empty()) {
-            ans += st.top();
-            st.pop();
-        }
-
-        reverse(ans.begin(), ans.end());
 
         return ans;
     }
 };
+
+
+
+// class Solution {
+// public:
+//     string makeGood(string s) {
+
+//         stack<char> st;
+
+//         for (char c : s) {
+
+//             if (!st.empty() &&
+//                 abs(st.top() - c) == 32) {
+
+//                 st.pop();
+//             }
+//             else {
+//                 st.push(c);
+//             }
+//         }
+
+//         string ans;
+
+//         while (!st.empty()) {
+//             ans += st.top();
+//             st.pop();
+//         }
+
+//         reverse(ans.begin(), ans.end());
+
+//         return ans;
+//     }
+// };
 
 // class Solution {
 // public:
